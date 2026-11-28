@@ -33,3 +33,7 @@ Read [docs/design/PREPAYMENT-AGREEMENT-GATE.md](docs/design/PREPAYMENT-AGREEMENT
 ## Rental policy enforcement
 
 Read [docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md](docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md) and current v1.2 draft. Do not use superseded draft v1.1 policy wording, invent payment deadlines or hardcode active charges. Expired unpaid holds/orders cannot block inventory or authorize payment/dispatch; verify canonical payment state and transactional release. Preserve accepted agreement snapshot and existing photo evidence.
+
+## Canonical signatures and fees
+
+Follow [docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md](docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). No external signing dependency for standard rental checkout. Preserve existing signed records, use immutable versioned native acceptance and private agreement files. Fees and business rules live in Supabase; never treat a configured rule as implemented until every relevant billing consumer has been verified. Do not change historical accepted fee schedules or publish draft terms.

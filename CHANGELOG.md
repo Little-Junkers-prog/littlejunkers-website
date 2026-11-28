@@ -116,3 +116,17 @@ Validation: Code Mode JS fixture smoke checks and inline-script parse passed (un
 | CHANGELOG.md | Append revision record. |
 
 Validation: Draft/fixture parity, versioned acceptance and inline script syntax smoke checks passed. Full CI, browser and operational tests not run. Read-only Supabase query verified rates and rental photo coverage; booking code inspected. No DB, fee, legal publication, Stripe, refund, actual hold, agreement provider, production or main changes. Owner must confirm exact payment deadline, refund time anchor/fee details, counsel and implementation approval. Revert commit to undo.
+
+## 2026-11-28 — Supabase-native agreement decision and authorized fee configuration
+
+| File | Change |
+| --- | --- |
+| docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md | Verified storage inventory, proposed immutable agreement/acceptance and document-link contract, fee configuration and live billing blocker. |
+| docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md | Record subsequent authorized production fee/rule writes and supersede stale config status. |
+| docs/design/PREPAYMENT-AGREEMENT-GATE.md | Native signature decision supersedes vendor choice. |
+| docs/design/CUSTOMER-CHECKOUT-V1.md | Canonical storage and fee integration requirements. |
+| PROJECT-CHARTER.md | Owner direction and release gate. |
+| AGENTS.md | Prevent hardcoded fees or external provider dependency. |
+| CHANGELOG.md | Append revision record. |
+
+Production configuration only, explicitly authorized: inserted active unauthorized_relocation $25 flat, inserted active overweight_charge_increment_tons 0.5 tons with ceil, updated disposal fee notes only. $99 and $79 per-ton rates preserved. Three configuration_audit_log entries written and re-read; boundary calculations using stored values passed. First attempted atomic write failed SQL type matching, no partial changes; corrected transaction succeeded. Existing private rental-agreements bucket and RLS enabled document tables verified; zero rental agreement objects/index rows/links observed. No DDL, customer record, payment, charge, legal publication, production deploy or main merge. Existing live Admin scale-dump whole-ton calculation remains blocker; plan separate integration PR. DB rollback requires explicit authorized configuration reversal; git revert only affects docs.

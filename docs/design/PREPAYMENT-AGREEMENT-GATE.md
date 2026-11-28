@@ -33,3 +33,7 @@ Georgia UETA: O.C.G.A. 10-12-5, -7, -8, -9 and -12 (electronic consent, legal ef
 ## Owner decision update — revision 1.2
 
 The owner resolved cancellation percentages, half-ton overage increments, trip charges, additional days for unsafe loads, relocation, provider-delay treatment and damage responsibility. See [policy decision register](RENTAL-POLICY-DECISIONS-2026-11-28.md) and [current draft agreement v1.2](RENTAL-AGREEMENT-DRAFT-v1.2.md); these supersede corresponding open items in the original decision list. Unpaid-order auto-expiry is mandatory; exact duration, cancellation timing anchor and additional-day rate remain open. Payment and accepted-agreement gates must enforce expiration and prevent stale/manual unpaid orders from blocking inventory. Reuse verified job_photos evidence, separate from immutable signed terms. Do not activate changes until approved and tested.
+
+## Owner decision — Supabase-native signature and agreement storage
+
+Use first-party clickwrap and immutable, server-attributable acceptance records in Supabase, with private retainable agreement copies and rental links. Standard checkout does not depend on DocuSeal, DocuSign or Google eSignature. Preserve any existing historical evidence; use Google for exceptional documents only if needed. [Schema and release contract](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md) supersedes earlier provider-choice questions. No production agreement schema/records or payment changes made.

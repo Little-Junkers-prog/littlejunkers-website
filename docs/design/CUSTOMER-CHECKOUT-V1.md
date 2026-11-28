@@ -59,3 +59,7 @@ Owner direction November 28: insert the full rental agreement within Review & Pa
 ## Revision 1.2 — owner-approved rental policies
 
 Use [agreement v1.2](RENTAL-AGREEMENT-DRAFT-v1.2.md) and [policy register](RENTAL-POLICY-DECISIONS-2026-11-28.md). Review-and-pay must disclose 24-hour cancellation threshold, 75% late cancellation refund, applicable trip fee, half-ton overage billing, unsafe load extra days, $25 unauthorized relocation, customer damage responsibility and provider delay rules. Show actual unpaid reservation deadline only after verified server hold; no invented duration. Production must enforce expiry for self-serve, CSR and manual unpaid orders, release capacity and prevent stale payment/dispatch. Existing rental-linked photos are evidence; no replacement photo workflow. Prototype shows draft terms only; no real expiry, fees, payment or refund.
+
+## Revision 1.2 implementation direction — canonical storage
+
+Agreement versions, acceptance, fee schedules and evidence live in Supabase, not a signature SaaS. Use [native agreement contract](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). Relocation fee and half-ton rule are now configured in production; the isolated prototype is still a fixture. Admin billing still requires integration before activating new policy. No change to current draft acceptance text, no legal publication.

@@ -34,3 +34,7 @@ Recommendation pending owner confirmation: 15-minute self-serve checkout hold (r
 - Failed trip fee comes from accepted zone/rate; customer-caused extra days only; no extra charge for company delay; relocation fee configuration and scope of repeat charges must be reviewed.
 - Rental photo evidence remains permission-controlled and attached to matching rental; preserve original agreement and customer copy, later photo evidence separate. Review DocuSeal integration without assuming existing signature fields.
 - Legal counsel approves cancellation, fee, damage, electronic records and consumer disclosure language. No public terms, fee config, Stripe, Supabase writes, main merge or operational release in this change.
+
+## Subsequent owner authorization — live configuration only
+
+The owner explicitly authorized adding the relocation fee and half-ton overage structure to Supabase. Verified production: fees.unauthorized_relocation = 25 flat active; fees.weight_overage_disposal remains 99 per_ton and notes reference business_rules.overweight_charge_increment_tons = 0.5 tons, ceil, active; prepaid rate remains 79. Three configuration audit entries verified; SQL boundary examples passed. Earlier statements that the relocation fee was not configured are superseded. Actual charge creation, new cancellation/expiry policies, legal publication and code deployment remain gated. Admin scale-dump currently rounds to whole tons and must be revised before V2 policy activation. See [Supabase-native agreement and fee contract](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md).
