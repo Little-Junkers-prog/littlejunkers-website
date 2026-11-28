@@ -28,5 +28,9 @@ const Demo = (() => {
   const recommendation = project => ({garage:11,renovation:16,large:21}[project]||null);
   const canSchedule = state => !!products[state.size] && !!locate(state.location).zip;
   const canReview = state => canSchedule(state) && available(state.size,Number(state.days),state.date) && price(state).total!==null;
-  return {products,dates,locate,validDate,available,price,recommendation,canSchedule,canReview};
+  // Demo-only snapshot; production uses server-issued immutable quote + agreement hashes.
+  const agreementFingerprint = state => JSON.stringify([state.size,state.location,state.days,state.date,state.type,state.name,state.email,state.phone,state.address,state.city,state.company,state.billingSame,state.billing,state.billingCity,state.billingState,state.billingZip,state.placement,typeof Agreement==="undefined"?"DRAFT-2026-11-28-v1.1":Agreement.version]);
+  const canAcceptAgreement = state => state.agreementRead===true && canReview(state);
+  const canPay = state => canReview(state) && typeof state.acceptedAgreement==="string" && state.acceptedAgreement===agreementFingerprint(state);
+  return {products,dates,locate,validDate,available,price,recommendation,canSchedule,canReview,agreementFingerprint,canAcceptAgreement,canPay};
 })();

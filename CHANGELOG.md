@@ -74,3 +74,25 @@ Scope: shared templates only; retain seven city URLs, legal text, navigation and
 | CHANGELOG.md | Append revision record. |
 
 Verification: Local JavaScript fixture smoke checks and inline script parsing passed; full Node test/CI/browser pending. Owner review required; no live route, backend or payment changes; preserve PR #14. Revert commit to undo.
+
+## 2026-11-28 — Checkout V1.1: mandatory pre-payment agreement
+
+Owner direction: scrollable agreement with explicit digital acceptance before payment. Current approved public terms and Rev 3 unchanged. Research and draft only; no production migration, legal publication or real transaction.
+
+| File | Change / rationale |
+| --- | --- |
+| PROJECT-CHARTER.md | Mandatory payment gate and agreement copy. |
+| AGENTS.md | Read gate spec before checkout edits; no bypass. |
+| docs/CUSTOMER-EXPERIENCE-STANDARD.md | Acceptance criteria. |
+| docs/design/CUSTOMER-CHECKOUT-V1.md | Revision 1.1 flow and release gates. |
+| docs/design/PREPAYMENT-AGREEMENT-GATE.md | Server contract, DocuSeal reconciliation, research, owner/counsel questions and safety gates. |
+| docs/design/RENTAL-AGREEMENT-DRAFT-v1.1.md | Full draft using existing November 16 terms and local market/legal research. |
+| docs/design/checkout-v1/agreement.js | Identical draft review fixture. |
+| docs/design/checkout-v1/index.html | Full scrollable text, explicit acceptance, payment disabled until accepted, edit invalidation, print/save and confirmation guidance. |
+| docs/design/checkout-v1/model.js | Local fixture fingerprint and acceptance gates; not production security. |
+| docs/design/checkout-v1/styles.css | Focusable scroll panel, print presentation and mobile sizing. |
+| docs/design/checkout-v1/README.md | Review instructions. |
+| scripts/check-checkout-v1.mjs | Regression for scroll vs assent, changed order, text parity and offline isolation. |
+| CHANGELOG.md | Append this record. |
+
+Validation: Code Mode JS fixture smoke checks and inline-script parse passed (unaccepted/read-only denied; accepted matching order allowed; changed signer/size denied). Full Node CI and browser/assistive technology verification pending. No public legal, Stripe, Supabase, DocuSeal, production or main changes; all new terms require owner/counsel approval. Roll back by reverting this commit.

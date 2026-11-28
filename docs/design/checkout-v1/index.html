@@ -3,9 +3,9 @@
 <body><div class="notice"><strong>Design review only.</strong> Sample prices and dates. Nothing is booked or charged. Use fictional details only.</div>
 <header class="header"><div class="header-inner"><div class="brand">Little <b>Junkers</b></div><div class="support">Questions? Call or text for help<br><span>(470) 548-4733</span></div></div></header>
 <div class="wrap"><ol class="steps" id="steps" aria-label="Checkout progress"></ol><div class="layout"><main class="main" id="screen"></main><aside class="summary" id="summary" aria-label="Rental summary"></aside></div></div><div class="mobile" id="mobile" aria-label="Mobile rental summary"></div>
-<script src="model.js"></script><script>
+<script src="agreement.js"></script><script src="model.js"></script><script>
 "use strict";
-const state={step:0,size:null,location:"",days:3,date:"",project:"",guided:false,type:"home",name:"",email:"",phone:"",address:"",city:"",company:"",billingSame:true,billing:"",billingCity:"",billingState:"GA",billingZip:"",placement:"",serviceText:false,marketing:false,terms:false,paid:false};
+const state={step:0,size:null,location:"",days:3,date:"",project:"",guided:false,type:"home",name:"",email:"",phone:"",address:"",city:"",company:"",billingSame:true,billing:"",billingCity:"",billingState:"GA",billingZip:"",placement:"",serviceText:false,marketing:false,agreementRead:false,acceptedAgreement:null,paid:false};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>v===null?"Not yet known":"$"+v.toLocaleString("en-US");
@@ -17,7 +17,7 @@ const check=(label,key)=>'<label class="check"><input type="checkbox" data-field
 const heading=(n,title,sub)=>'<p class="eyebrow">'+n+'</p><h1 id="heading" tabindex="-1">'+title+'</h1><p class="sub">'+sub+'</p>';
 const note=(title,body)=>'<div class="card tint"><h3>'+title+'</h3><p class="fine">'+body+'</p></div>';
 const error=msg=>{const e=$("message");if(e){e.textContent=msg;e.focus()}};
-const invalidate=()=>{state.terms=false;state.paid=false};
+const invalidate=()=>{state.agreementRead=false;state.acceptedAgreement=null;state.paid=false};
 const changeSize=n=>{state.size=n;state.date="";invalidate()};
 const row=(a,b)=>'<div class="summary-line"><span>'+a+'</span><strong>'+b+'</strong></div>';
 function breakdown(withPhoto=false){
@@ -32,9 +32,10 @@ function breakdown(withPhoto=false){
  '<div class="summary-line total"><span>Sample subtotal</span><strong>'+money(q.total)+'</strong></div><p class="fine">Example only. Final quote must include all applicable charges and verified availability before payment.</p>';
 }
 const nextLabel=()=>["Choose dates","Continue to details","Review my rental","Simulate payment","Start over"][state.step];
+const nextButton=()=>state.step===3&&!Demo.canPay(state)?'<button type="button" class="btn primary" disabled>Accept agreement first</button>':btn(nextLabel(),"next","btn primary");
 function summaries(){
  $("summary").innerHTML='<h2>Your rental</h2>'+breakdown(true)+'<div class="proof">Locally owned in Peachtree City. Real people to help with size, placement and pricing.</div>';
- $("mobile").innerHTML='<details><summary>View price breakdown</summary>'+breakdown()+'</details><div class="row between"><div><div class="fine">Sample subtotal</div><strong>'+money(Demo.price(state).total)+'</strong></div>'+btn(nextLabel(),"next","btn primary")+'</div>';
+ $("mobile").innerHTML='<details><summary>View price breakdown</summary>'+breakdown()+'</details><div class="row between"><div><div class="fine">Sample subtotal</div><strong>'+money(Demo.price(state).total)+'</strong></div>'+nextButton()+'</div>';
 }
 function selectSize(){
  const rec=Demo.recommendation(state.project),q=Demo.locate(state.location);
@@ -70,6 +71,17 @@ function details(){
  '<h2>Text preferences</h2>'+check("Send me rental-related text updates about delivery and pickup.","serviceText")+check("Optional: send me Little Junkers offers and marketing texts.","marketing")+
  '<p class="fine">Separate preferences; no marketing is required to rent. No messages are sent in this design review.</p>';
 }
+function agreementPanel(){
+ const accepted=Demo.canPay(state);
+ return '<h2>Rental agreement</h2><div class="card tint"><h3>Important things to know</h3><ul><li>Driveway protection boards reduce some risks but do not guarantee against damage.</li><li>Excess disposal weight is assessed after pickup using the facility scale ticket and disclosed rate.</li><li>Load safely and keep the dumpster accessible for pickup.</li></ul></div><p id="agreement-instructions">Scroll through the full draft agreement to enable acceptance. You can also print or save a copy. Accepting here is a simulation only.</p><div id="agreement-window" class="agreement-window" tabindex="0" role="region" aria-label="Full rental agreement" aria-describedby="agreement-instructions"><div id="agreement-print"><h3>Little Junkers LLC — Dumpster Rental Agreement</h3><p class="fine">REVIEW DRAFT — '+esc(Agreement.version)+'</p><p>Example order: '+state.size+'-yard · '+state.days+' days · '+dateLabel(state.date)+' · '+money(Demo.price(state).total)+' sample subtotal.</p>'+Agreement.sections.map(([title,body])=>'<section><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></section>').join("")+'<p id="agreement-end"><strong>End of agreement</strong></p></div></div><div class="row between"><button class="link" type="button" data-action="print-agreement">Print / save draft</button><p id="agreement-status" role="status" aria-live="polite">'+(accepted?'Agreement accepted for this sample order':'Scroll to the end to enable acceptance.')+'</p></div><p class="fine">By selecting Accept rental agreement, I confirm I reviewed the terms and intend my electronic acceptance to serve as my signature. This draft does not create a rental or legal agreement.</p><button id="accept-agreement" class="btn primary" type="button" data-action="accept-agreement" '+(accepted||!state.agreementRead?'disabled':'')+'>'+(accepted?'Agreement accepted':'Accept rental agreement')+'</button>';
+}
+function syncAgreement(){
+ const panel=$("agreement-window"),accept=$("accept-agreement"),status=$("agreement-status");
+ if(!panel||!accept||!status)return;
+ const update=()=>{if(panel.scrollTop+panel.clientHeight>=panel.scrollHeight-3){state.agreementRead=true;accept.disabled=Demo.canPay(state);if(!Demo.canPay(state))status.textContent="End reached. You can now accept the agreement.";}};
+ panel.addEventListener("scroll",update,{passive:true});
+ requestAnimationFrame(update);
+}
 function review(){
  const q=Demo.price(state);
  return heading("Step 3 of 3 · Review & pay","Check your rental before you pay","Edit any detail before payment. The live quote will include all required charges and verified availability.")+
@@ -77,16 +89,15 @@ function review(){
  '<div class="review-block"><div class="row between"><h3>Schedule</h3>'+btn("Edit","go:1","link")+'</div><p>'+dateLabel(state.date)+' · '+state.days+' days · Pickup date to confirm</p></div>'+
  '<div class="review-block"><div class="row between"><h3>Delivery & contact</h3>'+btn("Edit","go:2","link")+'</div><p>'+esc(state.address)+', '+esc(state.city)+', GA '+esc(state.location)+'</p><p>'+esc(state.name)+' · '+esc(state.email)+' · '+esc(state.phone)+'</p></div>'+
  '<h2>Price breakdown</h2>'+breakdown()+
- '<h2>Payment</h2><div class="card"><strong>Embedded secure payment element</strong><p class="fine">Reserved space for the existing Stripe Payment Element. No card information is requested here. Eligible methods, final quote, reservation hold and cancellation terms require live validation.</p></div>'+
- check("I understand this is a simulated payment only. Nothing will be charged or reserved.","terms")+
- '<p class="fine">Live cancellation, refund and rental terms will be shown before the actual payment button. This is not a legal agreement.</p>';
+ agreementPanel()+
+ (Demo.canPay(state)?'<h2>Payment</h2><div class="card"><strong>Embedded secure payment element</strong><p class="fine">Reserved space for the existing Stripe Payment Element. No card information is requested here. This is simulated payment only. Nothing will be charged or reserved.</p></div>':'<p class="fine">Payment becomes available after agreement acceptance.</p>');
 }
-function complete(){return heading("Design review complete","This is where you're booked","This is the simulated confirmation screen, not a real reservation.")+'<div class="completion" aria-hidden="true">✓</div><div class="card tint"><strong>Example reference: DEMO-001</strong><p>No payment, receipt, email or text was sent.</p></div><h2>What happens next</h2><ol><li>In live checkout, receive your verified receipt and rental details.</li><li>Prepare an accessible spot for your dumpster.</li><li>Follow the loading and material rules.</li><li>Receive confirmed pickup details and contact us if plans change.</li></ol><p class="fine">The live confirmation appears only after backend verification, not just after pressing the payment button.</p>'}
+function complete(){return heading("Design review complete","This is where you're booked","This is the simulated confirmation screen, not a real reservation.")+'<div class="completion" aria-hidden="true">✓</div><div class="card tint"><strong>Example reference: DEMO-001</strong><p>No payment, receipt, email or text was sent.</p><p>Live confirmation will include the exact accepted agreement and order details for your records.</p></div><h2>What happens next</h2><ol><li>In live checkout, receive your verified receipt and rental details.</li><li>Prepare an accessible spot for your dumpster.</li><li>Follow the loading and material rules.</li><li>Receive confirmed pickup details and contact us if plans change.</li></ol><p class="fine">The live confirmation appears only after backend verification, not just after pressing the payment button.</p>'}
 function render(focus=false){
  const active=Math.min(state.step,3),stage=active===0?0:active===1?1:2;
  $("steps").innerHTML=["Size","Schedule","Checkout"].map((s,i)=>'<li '+(state.step===4||i<stage?'class="done"':i===stage?'aria-current="step"':"")+'>'+(i+1)+'. '+s+'</li>').join("");
- $("screen").innerHTML=[selectSize,schedule,details,review,complete][state.step]()+ '<p id="message" class="error" role="alert" tabindex="-1"></p><div class="footer-action">'+(state.step>0&&state.step<4?btn("Back","back","link"):'<span class="fine">No obligation · No account</span>')+btn(nextLabel(),"next","btn primary")+'</div>'+(state.step>0&&state.step<4?'<p class="fine mobile-back">'+btn("Back to previous step","back","link")+'</p>':"");
- summaries();if(focus)$("heading").focus();
+ $("screen").innerHTML=[selectSize,schedule,details,review,complete][state.step]()+ '<p id="message" class="error" role="alert" tabindex="-1"></p><div class="footer-action">'+(state.step>0&&state.step<4?btn("Back","back","link"):'<span class="fine">No obligation · No account</span>')+nextButton()+'</div>'+(state.step>0&&state.step<4?'<p class="fine mobile-back">'+btn("Back to previous step","back","link")+'</p>':"");
+ summaries();if(state.step===3)syncAgreement();if(focus)$("heading").focus();
 }
 function validDetails(){
  return state.name.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)&&state.phone.replace(/\D/g,"").length>=10&&state.address.trim()&&state.city.trim()&&(state.type==="home"||state.company.trim()&&(state.billingSame||state.billing.trim()&&state.billingCity.trim()&&state.billingState.trim()&&/^\d{5}$/.test(state.billingZip)));
@@ -95,7 +106,7 @@ function next(){
  if(state.step===0){if(!Demo.canSchedule(state))return error("Choose a dumpster and enter an example jobsite ZIP first. Try 30269.");state.step=1}
  else if(state.step===1){if(!Demo.canReview(state))return error("Choose an available example date for a three-day rental, or request a quote for longer rentals.");state.step=2;state.city=Demo.locate(state.location).city}
  else if(state.step===2){if(!Demo.canReview(state))return error("Jobsite ZIP or schedule needs rechecking. Go back to Schedule.");if(!validDetails())return error("Fill the required contact, jobsite and applicable company/billing details with fictional information.");state.step=3}
- else if(state.step===3){if(!Demo.canReview(state)||!validDetails()||!state.terms)return error("Review the sample details and acknowledge this is a simulation.");state.paid=true;state.step=4}
+ else if(state.step===3){if(!Demo.canPay(state)||!validDetails())return error("Review and explicitly accept the rental agreement for the current sample order.");state.paid=true;state.step=4}
  else {location.reload();return}
  render(true);
 }
@@ -103,6 +114,8 @@ document.addEventListener("click",e=>{
  const el=e.target.closest("[data-action]");if(!el||el.disabled)return;
  const [action,value]=el.dataset.action.split(":");
  if(action==="next")return next();
+ if(action==="print-agreement"){window.print();return}
+ if(action==="accept-agreement"){if(state.step!==3||!Demo.canAcceptAgreement(state)||!validDetails())return error("Finish reviewing the agreement and verify the sample rental details.");state.acceptedAgreement=Demo.agreementFingerprint(state);render(true);return}
  if(action==="back"){state.step=Math.max(0,state.step-1);invalidate();render(true);return}
  if(action==="go"){state.step=Number(value);invalidate();render(true);return}
  if(action==="quick")state.guided=false;
@@ -120,7 +133,7 @@ document.addEventListener("input",e=>{
  const value=e.target.type==="checkbox"?e.target.checked:key==="days"?Number(e.target.value):e.target.value;
  if(key==="location"&&state.location!==value){state.date="";invalidate()}
  if(key==="days"){state.date="";invalidate()}
- if(key!=="terms"&&key!=="serviceText"&&key!=="marketing")invalidate();
+ if(key!=="serviceText"&&key!=="marketing")invalidate();
  state[key]=value;
  if(key==="location"&&$("locationStatus")){const q=Demo.locate(value);$("locationStatus").textContent=q.zip?q.city+", GA · Delivery included":q.reason}
  summaries();

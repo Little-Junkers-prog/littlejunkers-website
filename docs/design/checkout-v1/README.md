@@ -19,3 +19,7 @@ Suggested review journey:
 6. Review desktop and mobile widths, keyboard navigation and sticky summary; do not enter real personal details. Reload to reset.
 
 Run `node scripts/check-checkout-v1.mjs` for fixture, syntax and isolation checks. This is not a browser, accessibility, Stripe, Fleet, or operational integration test. Those remain release gates.
+
+## Revision 1.1: agreement gate
+
+On Review & Pay, scroll the draft agreement to the end (or use keyboard navigation within the focusable panel). Accept rental agreement is enabled only at the end; explicit acceptance reveals simulated payment and enables the payment action. Use Print / save draft for a retainable example. Edit the order and return to review: prior acceptance is cleared. The local state gate and fixture are not a legal signature or server verification; see the gate contract and draft terms in the parent folder.

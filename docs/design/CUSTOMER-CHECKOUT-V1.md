@@ -51,3 +51,7 @@ The November 28 ZIP was reviewed as a design reference, not production code. Its
 ## Release
 
 Design only; no public route, no payment API, no holds, no production data, no analytics or message writes. Prototype tests are not real transaction tests. Do not merge without owner review; no live checkout until all charter gates pass. Record future revisions in CHANGELOG and this specification.
+
+## Revision 1.1 — mandatory rental agreement
+
+Owner direction November 28: insert the full rental agreement within Review & Pay immediately before the payment element. Scroll to end enables a distinct Accept rental agreement button; accepted status unlocks payment. No acceptance implied by scrolling. Any material order or signer change invalidates acceptance; retain a copy at confirmation. See [gate contract and research](PREPAYMENT-AGREEMENT-GATE.md) and [draft terms](RENTAL-AGREEMENT-DRAFT-v1.1.md). All rates/policies subject to operational and legal approval. This prototype contains only a simulated gate, not real e-signature storage or payment enforcement. Existing Rev 2/3 and public terms unchanged.

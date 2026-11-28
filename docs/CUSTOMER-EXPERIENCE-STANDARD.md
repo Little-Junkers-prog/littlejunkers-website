@@ -50,3 +50,7 @@ Measure acquisition → paid booking using existing frozen events and new approv
 ## Change control
 
 Every CX PR must link this standard and an append-only CHANGELOG entry: before/after, rationale/evidence, affected paths/route families, canonical data boundary, test result vs not run, open decision and rollback/approval gate. Do not overwrite historical approval records. Keep existing checks and add focused regression checks when changing an experience contract. Changes to locked architecture, operations, price, privacy/consent, legal claims, SEO routes or production require explicit owner approval. No merge or go-live by assumption.
+
+## Mandatory agreement acceptance before payment (November 28 owner direction)
+
+Apply [Pre-payment rental agreement gate](design/PREPAYMENT-AGREEMENT-GATE.md). In the existing Review & Pay stage, show the full versioned order-specific agreement, conspicuous property/weight/safety disclosures, accessible scrolling and retainable full text. Explicit acceptance only after the end is reached; no marketing bundled, no payment controls before acceptance, server verification bound to order and agreement version on every payment path. Keep the agreement copy with verified confirmation. Owner/counsel review is required for [draft terms](design/RENTAL-AGREEMENT-DRAFT-v1.1.md); preserve existing approved public legal text until authorized.
