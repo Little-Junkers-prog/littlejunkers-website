@@ -96,3 +96,23 @@ Owner direction: scrollable agreement with explicit digital acceptance before pa
 | CHANGELOG.md | Append this record. |
 
 Validation: Code Mode JS fixture smoke checks and inline-script parse passed (unaccepted/read-only denied; accepted matching order allowed; changed signer/size denied). Full Node CI and browser/assistive technology verification pending. No public legal, Stripe, Supabase, DocuSeal, production or main changes; all new terms require owner/counsel approval. Roll back by reverting this commit.
+
+## 2026-11-28 — Checkout V1.2: owner policy decisions and unpaid inventory protection
+
+| File | Change |
+| --- | --- |
+| docs/design/RENTAL-AGREEMENT-DRAFT-v1.2.md | New draft; preserve v1.1 and public terms. |
+| docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md | Owner decisions, verified read-only fee and photo evidence, hold timing discrepancy, implementation gates and open items. |
+| docs/design/PREPAYMENT-AGREEMENT-GATE.md | Current policy cross-reference and expiry gate. |
+| docs/design/CUSTOMER-CHECKOUT-V1.md | Revision 1.2 requirements and scope. |
+| docs/design/checkout-v1/agreement.js | Matching v1.2 text/version. |
+| docs/design/checkout-v1/model.js | Version fallback updated; old acceptance no longer matches. |
+| docs/design/checkout-v1/index.html | Prominent policy disclosures ahead of agreement. |
+| docs/design/checkout-v1/README.md | Scope and review guidance. |
+| scripts/check-checkout-v1.mjs | Version and new clause regression checks. |
+| PROJECT-CHARTER.md | Mandatory unpaid reservation protection and current policy register. |
+| AGENTS.md | Agent policy guard. |
+| docs/CUSTOMER-EXPERIENCE-STANDARD.md | Clear disclosure and expiry requirements. |
+| CHANGELOG.md | Append revision record. |
+
+Validation: Draft/fixture parity, versioned acceptance and inline script syntax smoke checks passed. Full CI, browser and operational tests not run. Read-only Supabase query verified rates and rental photo coverage; booking code inspected. No DB, fee, legal publication, Stripe, refund, actual hold, agreement provider, production or main changes. Owner must confirm exact payment deadline, refund time anchor/fee details, counsel and implementation approval. Revert commit to undo.

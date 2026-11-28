@@ -87,3 +87,7 @@ Support first-time guided and experienced quick paths in the same experience, tr
 ### 12.1 Required pre-payment agreement acceptance (November 28, 2026)
 
 Owner requires full rental agreement review with scroll-to-end unlocking explicit electronic acceptance immediately before payment. This is a mandatory release gate, not optional footer consent. Payment APIs and alternate paths must enforce acceptance of the same versioned order and terms; material edits invalidate acceptance. Show a retainable copy and separate consent categories. See [Pre-payment agreement gate](docs/design/PREPAYMENT-AGREEMENT-GATE.md) and [draft rental agreement](docs/design/RENTAL-AGREEMENT-DRAFT-v1.1.md). Legal draft and any new fee, waiver or workflow require owner/counsel and operational approval before publishing. No production changes.
+
+### 12.2 Rental policy decisions and unpaid inventory protection (November 28, 2026)
+
+Owner-approved V2 business direction: [rental policy decision register](docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md); [current agreement draft v1.2](docs/design/RENTAL-AGREEMENT-DRAFT-v1.2.md). All unpaid reservations must automatically expire and release capacity; payment deadline duration remains to be confirmed. Apply the documented cancellation, overage, failed-trip, damage, relocation and delay decisions in canonical system contracts, not client-side hardcoded charges. Preserve actual photo evidence. Legal approval, fee/rate configuration and backend changes require separate release authorization.

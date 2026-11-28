@@ -54,3 +54,7 @@ Every CX PR must link this standard and an append-only CHANGELOG entry: before/a
 ## Mandatory agreement acceptance before payment (November 28 owner direction)
 
 Apply [Pre-payment rental agreement gate](design/PREPAYMENT-AGREEMENT-GATE.md). In the existing Review & Pay stage, show the full versioned order-specific agreement, conspicuous property/weight/safety disclosures, accessible scrolling and retainable full text. Explicit acceptance only after the end is reached; no marketing bundled, no payment controls before acceptance, server verification bound to order and agreement version on every payment path. Keep the agreement copy with verified confirmation. Owner/counsel review is required for [draft terms](design/RENTAL-AGREEMENT-DRAFT-v1.1.md); preserve existing approved public legal text until authorized.
+
+## Rental policy clarity — revision 1.2
+
+Apply [owner-approved policy decisions](design/RENTAL-POLICY-DECISIONS-2026-11-28.md): explain refund thresholds, half-ton increments, unsuccessful-trip/unsafe-load charges, provider delays and relocation before acceptance. Show the actual verified payment deadline and honest expired-reservation state. No arbitrary timer or unapproved charges; verify all booking channels share canonical terms and fee snapshots.

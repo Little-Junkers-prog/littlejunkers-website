@@ -24,7 +24,12 @@ assert.equal(m.recommendation("heavy"),null);
 assert.equal(m.recommendation("renovation"),16);
 const agreement=readFileSync(folder+"agreement.js","utf8");
 const a=vm.runInNewContext(agreement+"\nAgreement");
-const draft=readFileSync("docs/design/RENTAL-AGREEMENT-DRAFT-v1.1.md","utf8");
+assert.equal(a.version,"DRAFT-2026-11-28-v1.2");
+assert.ok(a.sections.some(([,body])=>body.includes("75% refund")));
+assert.ok(a.sections.some(([,body])=>body.includes("half-ton increments")));
+assert.ok(a.sections.some(([,body])=>body.includes("automatically expires")));
+assert.ok(a.sections.some(([,body])=>body.includes("unauthorized-relocation fee")));
+const draft=readFileSync("docs/design/RENTAL-AGREEMENT-DRAFT-v1.2.md","utf8");
 for(const [title,body] of a.sections){assert.ok(draft.includes(title));assert.ok(draft.includes(body));}
 assert.equal(m.canPay(s),false,"cannot pay before explicit acceptance");
 assert.equal(m.canAcceptAgreement(s),false,"scroll gate");

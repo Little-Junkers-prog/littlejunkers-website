@@ -29,3 +29,7 @@ After the charter/archive, read [docs/CUSTOMER-EXPERIENCE-STANDARD.md](docs/CUST
 ## Pre-payment rental agreement gate
 
 Read [docs/design/PREPAYMENT-AGREEMENT-GATE.md](docs/design/PREPAYMENT-AGREEMENT-GATE.md) before editing checkout, Stripe/holds, agreements or assisted payment paths. No payment may be initiated unless the server has attributable acceptance for the exact current agreement and order revision. Scroll completion alone is not consent. Keep full terms retainable, invalidate stale acceptance, preserve existing DocuSeal/consent contracts until explicitly reconciled; draft text is not effective policy.
+
+## Rental policy enforcement
+
+Read [docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md](docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md) and current v1.2 draft. Do not use superseded draft v1.1 policy wording, invent payment deadlines or hardcode active charges. Expired unpaid holds/orders cannot block inventory or authorize payment/dispatch; verify canonical payment state and transactional release. Preserve accepted agreement snapshot and existing photo evidence.

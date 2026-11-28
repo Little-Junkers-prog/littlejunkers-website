@@ -23,3 +23,5 @@ Run `node scripts/check-checkout-v1.mjs` for fixture, syntax and isolation check
 ## Revision 1.1: agreement gate
 
 On Review & Pay, scroll the draft agreement to the end (or use keyboard navigation within the focusable panel). Accept rental agreement is enabled only at the end; explicit acceptance reveals simulated payment and enables the payment action. Use Print / save draft for a retainable example. Edit the order and return to review: prior acceptance is cleared. The local state gate and fixture are not a legal signature or server verification; see the gate contract and draft terms in the parent folder.
+
+Revision 1.2: the same scroll-to-accept flow renders the updated owner-policy draft. The demo does not implement a live unpaid-order timer or fees; exact deadline is pending. Review [policy register](../RENTAL-POLICY-DECISIONS-2026-11-28.md).
