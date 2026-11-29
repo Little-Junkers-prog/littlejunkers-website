@@ -63,3 +63,7 @@ Use [agreement v1.2](RENTAL-AGREEMENT-DRAFT-v1.2.md) and [policy register](RENTA
 ## Revision 1.2 implementation direction — canonical storage
 
 Agreement versions, acceptance, fee schedules and evidence live in Supabase, not a signature SaaS. Use [native agreement contract](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). Relocation fee and half-ton rule are now configured in production; the isolated prototype is still a fixture. Admin billing still requires integration before activating new policy. No change to current draft acceptance text, no legal publication.
+
+## Revision 1.3 — existing canonical configuration
+
+Owner approved 24-hour cancellation cutoff from beginning of agreed delivery window, and requires existing Supabase hold and unpaid-reservation rules and daily rates to be reused. The prototype now displays [agreement draft v1.3](RENTAL-AGREEMENT-DRAFT-v1.3.md). Read [verified policy register](RENTAL-POLICY-DECISIONS-2026-11-28.md): $30/day existing daily_overage is for post-rental extra days, not proof of approved prepaid Days Plus pricing. Display actual server deadline; no new timeout settings. Review rendered design before implementation. No production behavior changes.

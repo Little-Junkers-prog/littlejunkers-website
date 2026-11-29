@@ -95,3 +95,7 @@ Owner-approved V2 business direction: [rental policy decision register](docs/des
 ### 12.3 Supabase source of truth for agreements and fees (November 28, 2026)
 
 Owner direction: native electronic acceptance in Supabase; no mandatory external signature vendor for rental checkout. Use [Supabase-native rental agreement contract](docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). The explicitly authorized $25 relocation fee and 0.5-ton upward billing rule have been written and verified in production configuration; current disposal and prepaid per-ton rates unchanged. This is not an authorization to deploy billing code, change historical contracts, migrate agreement schema, collect charges or publish draft legal terms. Every fee/financial policy must be resolved from canonical Supabase configuration and snapshotted with accepted order. Admin OS integration and legal/security review are release gates.
+
+### 12.4 Existing policy reuse and approved cancellation cutoff
+
+Owner confirmed existing Supabase business rules and rates govern unpaid reservations and additional rental days. Do not create a parallel timeout rule or ask owner to reconfirm verified daily_overage. Cancellation threshold approved at 24 hours before agreed delivery-window start. See [policy register](docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md) and [current draft v1.3](docs/design/RENTAL-AGREEMENT-DRAFT-v1.3.md); preserve all prior versions. Verify resolver discrepancies and actual expiry enforcement before launch. No production write authorization inferred.

@@ -37,3 +37,7 @@ The owner resolved cancellation percentages, half-ton overage increments, trip c
 ## Owner decision — Supabase-native signature and agreement storage
 
 Use first-party clickwrap and immutable, server-attributable acceptance records in Supabase, with private retainable agreement copies and rental links. Standard checkout does not depend on DocuSeal, DocuSign or Google eSignature. Preserve any existing historical evidence; use Google for exceptional documents only if needed. [Schema and release contract](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md) supersedes earlier provider-choice questions. No production agreement schema/records or payment changes made.
+
+## Owner confirmation — existing hold rules, rates and cutoff
+
+Use current [agreement draft v1.3](RENTAL-AGREEMENT-DRAFT-v1.3.md). The approved cancellation cutoff is the start of the agreed delivery window minus 24 hours. Existing Supabase hold and CSR unpaid-reservation rules govern; no fixed replacement deadline. Existing $30/day daily_overage verified across active tiers; accepted order rate applies to customer-caused extra rental days. See [policy register](RENTAL-POLICY-DECISIONS-2026-11-28.md). Do not hardcode or repurpose post-rental rate for prepaid Days Plus. Reconcile existing expiry consumers before cutover.

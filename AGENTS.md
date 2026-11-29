@@ -37,3 +37,7 @@ Read [docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md](docs/design/RENTAL-POLI
 ## Canonical signatures and fees
 
 Follow [docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md](docs/design/SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). No external signing dependency for standard rental checkout. Preserve existing signed records, use immutable versioned native acceptance and private agreement files. Fees and business rules live in Supabase; never treat a configured rule as implemented until every relevant billing consumer has been verified. Do not change historical accepted fee schedules or publish draft terms.
+
+## Existing rules, current agreement draft
+
+Use [draft v1.3](docs/design/RENTAL-AGREEMENT-DRAFT-v1.3.md) and latest confirmation in the [policy register](docs/design/RENTAL-POLICY-DECISIONS-2026-11-28.md). The existing Supabase hold and unpaid-reservation rules govern; preserve their canonical resolver and server deadline. Existing daily_overage is verified $30/day; distinguish prepaid Days Plus. 24-hour cutoff from agreed delivery-window start approved. No guessed rates, new timers, retroactive changes or production writes.

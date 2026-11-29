@@ -1,6 +1,6 @@
 // Draft review text only; generated with the matching repository draft. No live use.
 const Agreement = {
-  "version": "DRAFT-2026-11-28-v1.2",
+  "version": "DRAFT-2026-11-28-v1.3",
   "sections": [
     [
       "1. Parties and rental order",
@@ -36,7 +36,7 @@ const Agreement = {
     ],
     [
       "9. Cancellations and changes",
-      "Request changes at least 24 hours before scheduled delivery or pickup. A prepaid rental canceled at least 24 hours before scheduled delivery is eligible for a full refund. A prepaid rental canceled less than 24 hours before scheduled delivery, but before delivery has occurred, is eligible for a 75% refund of the prepaid amount; the remaining 25% is retained as a late-cancellation charge because the rental capacity was reserved for you. Unpaid orders automatically expire when the disclosed payment deadline passes; an unpaid order has no prepaid amount to refund. A rental that has already been delivered is governed by the rental-period and early-pickup provisions, not the pre-delivery cancellation policy. Any other charges must be stated in the accepted order and approved fee schedule. If Little Junkers cancels the rental, it will be fully refunded."
+      "Request changes at least 24 hours before scheduled delivery or pickup. A prepaid rental canceled at least 24 hours before the start of the agreed delivery window is eligible for a full refund. A prepaid rental canceled less than 24 hours before the start of the agreed delivery window, or after that window begins but before delivery has occurred, is eligible for a 75% refund of the prepaid amount; the remaining 25% is retained as a late-cancellation charge because the rental capacity was reserved for you. Unpaid orders automatically expire when the disclosed payment deadline passes; an unpaid order has no prepaid amount to refund. A rental that has already been delivered is governed by the rental-period and early-pickup provisions, not the pre-delivery cancellation policy. Any other charges must be stated in the accepted order and approved fee schedule. If Little Junkers cancels the rental, it will be fully refunded."
     ],
     [
       "10. Service communications and records",
