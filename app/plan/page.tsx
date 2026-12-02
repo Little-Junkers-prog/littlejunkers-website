@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import DaysPlusPlanner from "@/components/DaysPlusPlanner";
 import { getPricing } from "@/lib/pricing";
@@ -17,6 +18,7 @@ export default async function PlanPage({searchParams}:{searchParams:Promise<Para
   const rawSize = Number(first(params.size));
   const size: SizeYards | undefined = rawSize === 11 || rawSize === 16 || rawSize === 21 ? rawSize : undefined;
   const rawDays = Number(first(params.days) ?? 3);
+  if (Number.isInteger(rawDays) && rawDays > 30) redirect("/long-term-rental");
   const days = Number.isInteger(rawDays) ? Math.max(3, Math.min(30,rawDays)) : 3;
   const rawZip = first(params.zip) ?? "";
   const zip = /^\d{5}$/.test(rawZip) ? rawZip : undefined;
