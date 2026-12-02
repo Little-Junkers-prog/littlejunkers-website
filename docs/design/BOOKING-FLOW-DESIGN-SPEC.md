@@ -1,6 +1,7 @@
 # Booking Flow Design Spec
 
-**Status:** In owner review. Revision 6.1 on PR #14 (rev 2 merged via #13). Items marked **Locked** were approved by Marcus in review. Rev 6 changes are in section 2a as **Proposed** until he approves them; the preview already shows them.
+**Status:** In owner review. Revision 6.2 on PR #14 (rev 2 merged via #13). Items marked **Locked** were approved by Marcus in review. Rev 6 and 6.2 changes are in section 2a as **Proposed** until he approves them; the preview already shows them.
+**Rental policies and agreement (rev 6.2):** [`RENTAL-POLICY-DECISIONS-2026-11-28.md`](RENTAL-POLICY-DECISIONS-2026-11-28.md) · [`RENTAL-AGREEMENT-DRAFT-v1.3.md`](RENTAL-AGREEMENT-DRAFT-v1.3.md) (not effective; counsel review) · [`SUPABASE-NATIVE-RENTAL-AGREEMENTS.md`](SUPABASE-NATIVE-RENTAL-AGREEMENTS.md). Brought over from PR #15; the rest of PR #15 was not adopted (L21).
 **Evidence for rev 6:** [`../phase-2/CHECKOUT-AND-RECOMMENDATIONS-RESEARCH-2026-11-27.md`](../phase-2/CHECKOUT-AND-RECOMMENDATIONS-RESEARCH-2026-11-27.md)
 **Live preview (clickable):** https://claude.ai/artifact/Qf1YZuYMYtZvsdyHKEgZeR (desktop and phone frames; press Play)
 **Preview source in this repo:** [`booking-flow-preview/`](booking-flow-preview/) (see its README)
@@ -37,6 +38,9 @@ Second goal: raise the average ticket to about **$400** through honest upsells a
 | L17 | **Same-day drop-off is a paid premium slot.** When the engine says today is possible, "Today" is pickable and drop-off time becomes **Same-day drop-off + [PRICE]** (replaces Standard and Early for that day). Fee, cutoff time and how many same-day runs a day can take are admin settings. | Nov 25 |
 | L18 | **Returning customers pick up where they left off.** Their build (size, days, date, extras, and info typed so far) comes back like a cart, with a "Pick up where you left off" card on the home page and Continue. No "saved on your device" wording. Works only if they accept cookies (see section 5); dates are re-checked on return. | Nov 25 |
 | L19 | **City or ZIP sets the delivery price.** Many people don't know their ZIP, so the home field takes either ("Like Newnan or 30269", with "Don't know your ZIP? Your city works."). A city whose ZIPs all share one zone shows that fee right away. A city that spans zones (today only Atlanta: $59 or $99) shows both and asks for the ZIP on the Size step, before anything is added to the total. A place we can't match gets "Try your ZIP, or text us" and stays on the home page. Lookup reads `zip_codes` and `service_areas`; nothing is typed into the page. | Nov 28 |
+| L20 | **Rental policies (from PR #15).** Cancel 24+ hours before the start of the delivery window: full refund. Inside 24 hours, or after the window starts but before delivery: 75% back, 25% kept. We cancel: full refund. Weight over the allowance is billed in **half-ton steps**, rounded up ($49.50 a half ton at today's $99/ton). Blocked or failed pickup: the zone trip fee already in Supabase. Unsafe overweight load: trip fee plus extra days until it can move safely. $25 unauthorized relocation fee plus damage. Customer pays for damage beyond normal wear. Delays on our side cost the customer nothing. Holds, unpaid-reservation deadlines and the $30/day post-rental rate reuse what's already in Supabase. Marcus approved the Nov 28 Supabase writes (relocation fee, half-ton rule). | Nov 28, confirmed Dec 1 |
+| L21 | **Not adopted from PR #15:** the scroll-to-the-end agreement gate, the sitewide switch to "See my estimate" buttons, the new home headline, the 3-stage layout with extras folded into scheduling, and the separate checkout V1 prototype. They add friction or reverse locked decisions. Small code fixes from PR #15 go in their own PR. | Dec 1 |
+| L22 | **Agreement before Pay, without friction.** The rental agreement is accepted on the checkout page before payment, but nobody has to scroll through it. Above Pay: a short "Know before you go" box with the terms people actually ask about (cancellation, weight billing, driveway and boards, what can't go in), a **Read the full rental agreement** link that opens it in a panel, and one unchecked box: "I agree to the rental agreement." Pay stays off until it's checked. The server records the acceptance (agreement version, order snapshot, time) before taking payment, per the Supabase agreement contract. Wallet buttons follow the same rule. | Dec 1 |
 
 ## 2a. Proposed in rev 6 (needs Marcus's OK)
 
@@ -48,6 +52,10 @@ Second goal: raise the average ticket to about **$400** through honest upsells a
 | P4 | **Weight rule table.** Kitchen or bath remodel → suggest +1 ton. Shed/deck and 2+ appliance rules dropped. Weight card line becomes "Tile, drywall and plaster are heavier than they look." | Section 5 rule table; L15 wording | EPA volume-to-weight factors; our dump tickets |
 | P5 | **No days suggestion.** Dates step adds one line: "Not sure how long? Pick your best guess. Running behind, text us before pickup and add days at [PRICE] a day." | Section 3, step 2 | No job-level duration data; longer holds block units (L16) |
 | P6 | **After-payment weight add.** Confirmation page card: "Loading something heavy? Your load is covered up to [tons]. Add a ton now for $79 instead of $99 after pickup. One tap, same card." | Confirmation page | Baymard: offers on the confirmation page don't interrupt checkout. Trade-off: $20 a ton less from people who would have gone over |
+
+| P7 | **Prepay weight in half-ton steps.** Weight card choices: No thanks · +½ ton ($39.50) · +1 ton ($79) · +2 tons ($158). Tag becomes "Save $10 every half ton." Copy: "Go over and it's $49.50 a half ton after pickup. Add it now for $39.50." The remodel pick stays +1 ton. P6's confirmation card offers +½ ton and +1 ton. | L9 choices, P3, P6 | Our dump tickets: 4 of the 16 overweight loads went over by 0.2 ton or less. Under half-ton billing those pay $49.50 later, so a whole-ton prepay ($79) would cost them more than waiting. A $39.50 half ton keeps "cheaper now" true at every amount |
+| P8 | **Early and same-day drop-off set up as admin settings.** Behavior stays as locked in L5 and L17. Supabase gets: fee `early_dropoff` (flat), fee `same_day_dropoff` (flat), and rules for the early latest-arrival time, early slots per day, same-day order cutoff and same-day runs per day. The site shows the fee and slots-left only from these; until a fee is set, the option doesn't appear. | Section 4, section 5 | L5, L17; nothing to invent |
+| P9 | **Miss the window, refund the premium.** If we don't get an early or same-day drop-off there in the promised window, the premium comes back automatically. The rental itself stands. | New policy (agreement section 4) | Keeps the paid upgrade honest; matches L20's "our delays cost the customer nothing" |
 
 Rejected after research: asking for the street address earlier. The ZIP already sets price and serviceability on the first screen.
 
@@ -73,7 +81,7 @@ Dark hero with the real driveway photo, "Need a **dumpster?**", city-or-ZIP fiel
 
 ### 3. Extras (`/book/extras`), "Anything to add?" (L9, L15)
 1. **Mattresses, tires or appliances?** — counters. "Toss them in with everything else. Add them here so nothing new shows up on your bill at pickup." $35 / $35 / $45 each.
-2. **Extra weight** — tag "Save $20 a ton". "Your [size] includes [tons]. Tile, drywall and plaster are heavier than they look. Go over and it's $99 a ton after pickup. Add it now for $79 a ton." No thanks / +1 ton / +2 tons. For a kitchen or bath remodel (P4) the card turns pink with "Remodel debris like tile, drywall and plaster weighs a lot more than household junk. We suggest adding 1 ton. It's cheaper now than after pickup.", and that option carries **"Our pick for your job."** Suggested, never pre-selected.
+2. **Extra weight** — tag "Save $10 every half ton" (P7). "Your [size] includes [tons]. Tile, drywall and plaster are heavier than they look. Go over and it's $49.50 a half ton after pickup. Add it now for $39.50." No thanks / +½ ton / +1 ton / +2 tons. For a kitchen or bath remodel (P4) the card turns pink with "Remodel debris like tile, drywall and plaster weighs a lot more than household junk. We suggest adding 1 ton. It's cheaper now than after pickup.", and that option carries **"Our pick for your job."** Suggested, never pre-selected.
 3. **Size up** (11 → 16, 16 → 21) — unchanged from rev 2.
 4. **Driveway boards** — on by default, free.
 
@@ -82,7 +90,8 @@ Dark hero with the real driveway photo, "Need a **dumpster?**", city-or-ZIP fiel
 1. Order card: dumpster photo header ([size]-yard Pink Bin, name, included weight), then drop-off, pickup, extras (only if any), each with Edit.
 2. **Where it's going:** street address with autocomplete (city and ZIP carried from the home step), optional "Where should we put it?".
 3. **How to reach you:** "This rental is for" Home / Business / Contractor (company name for the last two), name, mobile ("We text your delivery window here."), email. Consent box: rental texts (checked) and deals and news (unchecked, optional), then "Reply STOP to any text to opt out." Autofill and the right phone keyboard on every field.
-4. **Pay:** Apple Pay / Google Pay buttons (Stripe Express Checkout Element, shown only on devices that have them), "or pay with a card", the Stripe card form, "More ways to pay (Klarna)". Affirm removed Nov 28: not turned on in the Stripe account the connector can see, and no Affirm payment has been recorded. Only list what the live account actually offers. Then "You pay today $[total]" with the later-charges line (P3), **Pay $[total]**, "Need to change or cancel? Give us 24 hours before delivery."
+4. **Pay:** Apple Pay / Google Pay buttons (Stripe Express Checkout Element, shown only on devices that have them), "or pay with a card", the Stripe card form, "More ways to pay (Klarna)". Affirm removed Nov 28: not turned on in the Stripe account the connector can see, and no Affirm payment has been recorded. Only list what the live account actually offers. Then "You pay today $[total]" with the later-charges line (P3, half-ton version: "The only charges that can come later: $49.50 for each half ton over [tons], or extra days if you keep it longer.").
+5. **Know before you go** (L22): Cancel 24+ hours before your delivery window for a full refund; inside 24 hours you get 75% back. · Weight over your allowance is billed in half tons after pickup. · Boards help protect your driveway but can't guarantee it. · No dirt, concrete, paint cans or chemicals. Then **Read the full rental agreement** (opens a panel), the unchecked box "I agree to the rental agreement," and **Pay $[total]** (off until checked).
 
 
 ### Leaving (any step) (L13)
@@ -104,7 +113,14 @@ Same header. Dark panel: check mark, **"You're booked."**, "We just texted your 
 | Prepaid weight | $79/ton | Supabase fee `weight_overage_prepay` |
 | Weight over at landfill | $99/ton | Supabase fee `weight_overage_disposal` |
 | Mattress / tire / appliance | $35 / $35 / $45 | Supabase fees `prohibited_*` |
-| Early drop-off fee and time | [PRICE], [TIME] | **Not set** |
+| Overage billing step | Half ton, rounded up | Supabase `business_rules.overweight_charge_increment_tons` = 0.5 (set Nov 28). Admin scale-dump still bills whole tons; must change before launch |
+| Prepaid weight step (P7) | Half ton ($39.50) | **Not set.** Proposed rule `weight_prepay_increment_tons` = 0.5; price = `weight_overage_prepay` × step |
+| Trip fee (failed pickup) A / B / C | $35 / $59 / $99 | Supabase fees `dry_run_zone_*` |
+| Unauthorized relocation | $25 | Supabase fee `unauthorized_relocation` (incident only, never at checkout) |
+| Post-rental extra day | $30 | Supabase `pricing.daily_overage`. Not the Days Plus rate |
+| Cancellation 24h / 75% | Copy only | **Not stored.** Needs a rule row before launch (L20) |
+| Early drop-off fee, time, slots | [PRICE], [TIME], [N] | **Not set** (P8: fee `early_dropoff`, rules for time and slots) |
+| Same-day fee, cutoff, runs | [PRICE], [TIME], [N] | **Not set** (P8: fee `same_day_dropoff`, rules for cutoff and runs) |
 | Days Plus extra-day rate | [PRICE] | **Not set** (Marcus's admin-app pricing PR) |
 
 The live site reads every price from Supabase at runtime. Nothing is typed into the page.
@@ -134,6 +150,16 @@ Ticket examples at today's prices: 11-yard + 1 ton = $404 · 16-yard + 1 ton = $
 - **Exit interview triggers (L13):** the header ×, desktop exit intent (once per visit) and the phone back button can open our dialog. Browsers don't let a site show its own pop-up when the tab is closed; the most a site can do there is the browser's generic "Leave site?" box, which we won't use. Tab closes are still counted as drop-offs by step.
 - **Leave reasons:** log `booking_exit` to `funnel_events` with step, trigger (×, exit intent, back), reason, optional text and the build so far (no card data).
 
+### Backend work before booking code (admin app PRs, rev 6.2)
+
+1. **Half-ton billing:** `pages/api/driver/scale-dump.js` rounds up to whole tons and reads current rates. Change it to bill exact excess over included plus prepaid weight, rounded up to the configured half-ton step, using the rate saved with the order.
+2. **Half-ton prepay (P7):** add the prepay step rule; holds and rentals store prepaid tons as a decimal.
+3. **Days Plus pricing and scheduling:** restructure 3/5/7 tiers into a 3-day base plus a prepaid day rate (at least $35/day so the switch doesn't lower the ticket); the availability engine returns open start dates for size plus length across 90 days (L6, L8, L16).
+4. **Early and same-day drop-off (P8):** fee rows, time and capacity rules, slots-left in the availability response, counted on hold creation.
+5. **Cancellation policy:** store the 24-hour threshold and 75% refund as rules; refund logic uses the delivery-window start.
+6. **Agreement acceptance (L22):** version and acceptance tables per the Supabase agreement contract; payment checks acceptance server-side for card, wallet and CSR links.
+7. **Hold timer:** Supabase says 30 minutes; booking and admin code hardcode 15 (online) and 120 (CSR). Pick one source before checkout uses it.
+
 ## 6. Open items (next review rounds)
 
 - Marcus is still reviewing and will send more changes.
@@ -141,7 +167,8 @@ Ticket examples at today's prices: 11-yard + 1 ton = $404 · 16-yard + 1 ton = $
 - Days Plus extra-day rate (admin-app pricing PR).
 - Whether to show a Recommended badge on a size from the home page cards too.
 - Spanish version of every booking screen.
-- Approve or reject P1–P6 (section 2a).
+- Approve or reject P1–P9 (section 2a).
+- Agreement v1.3: counsel review before it goes live.
 - How `rental_days` is counted and whether pickup is on the last day or the day after (needed to read the overstay data).
 - Whether rentals carry sales tax (the total at Pay must include it).
 - Same-day fee, latest order time and daily capacity.
@@ -160,3 +187,4 @@ Ticket examples at today's prices: 11-yard + 1 ton = $404 · 16-yard + 1 ton = $
 | 5 | Nov 25, 2026 | Roofing removed from residential, linked to the contractor flow (L14); weight suggestion from the job only, no new questions, heavy household items named in one line (L15); availability defined as the admin app's engine, Sundays open (L16); same-day drop-off premium (L17); pick up where you left off, cookie-consent based (L18); exit dialog × appears after 1 second and goes home, "saved on this device" line removed (L13 updated). |
 | 6 | Nov 27, 2026 | Research round (Baymard, NN/g, EPA, competitor pages, our dump tickets and rental lengths). Proposed P1–P6: one checkout page (4 steps), wallets above the card form, later-charges line at Pay, evidence-based weight rules (remodel only), no days suggestion with an extend-later line, after-payment weight add on the confirmation page. Locked items unchanged until approved. |
 | 6.1 | Nov 28, 2026 | City or ZIP sets delivery price (L19), with ZIP ask for Atlanta's split zones; Affirm removed from payment options; Stripe account check; 3G Waste flow added to the research doc. |
+| 6.2 | Dec 1, 2026 | Adopted PR #15's rental policies, agreement draft v1.3 and Supabase agreement contract (L20); rejected its scroll gate, CTA swap, hero rewrite and 3-stage layout (L21); agreement accepted with a key-terms box and checkbox above Pay (L22). Proposed half-ton prepaid weight (P7), early and same-day drop-off settings (P8), premium refund when we miss the window (P9). Added backend work list and new price sources. |

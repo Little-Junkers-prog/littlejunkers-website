@@ -22,6 +22,7 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
 .lj-label{display:block;font:600 14px system-ui,-apple-system,sans-serif;color:#1A1A1A;margin-bottom:6px}
 .lj-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lj-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lj-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .lj-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .lj-bar{display:none}
 .lj-stepm{display:none}
@@ -34,6 +35,7 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
 .lj-flow{padding-bottom:120px !important}
 .lj-grid3{grid-template-columns:minmax(0,1fr)}
 .lj-grid2{grid-template-columns:minmax(0,1fr)}
+.lj-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lj-main{padding:20px !important}
 .lj-steps{display:none !important}
 .lj-stepm{display:block;flex:1;min-width:0}
@@ -308,14 +310,14 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
             </section>
             <section style="{{weightBox}}">
               <div>
-                <h2 style="margin: 0; font-size: 20px">Extra weight <span class="lj-pill">Save $20 a ton</span></h2>
-                <p style="margin: 4px 0 0; color: #555555">Your {{sizeYards}}-yard includes {{includedTons}}. Tile, drywall and plaster are heavier than they look. Go over and it's $99 a ton after pickup. Add it now for $79 a ton.</p>
+                <h2 style="margin: 0; font-size: 20px">Extra weight <span class="lj-pill">Save $10 every half ton</span></h2>
+                <p style="margin: 4px 0 0; color: #555555">Your {{sizeYards}}-yard includes {{includedTons}}. Tile, drywall and plaster are heavier than they look. Go over and it's $49.50 a half ton after pickup. Add it now for $39.50.</p>
                 <sc-if value="{{hasRec}}" hint-placeholder-val="{{ false }}">
                   <p style="margin: 10px 0 0; padding: 10px 12px; background: #ffffff; border-radius: 10px; font-weight: 600">{{recText}}</p>
                 </sc-if>
               </div>
-              <div class="lj-grid3">
-                <sc-for list="{{tonOptions}}" as="t" hint-placeholder-count="3">
+              <div class="lj-grid4">
+                <sc-for list="{{tonOptions}}" as="t" hint-placeholder-count="4">
                   <button type="button" onClick="{{t.pick}}" style="{{t.style}}" aria-pressed="{{t.pressed}}">
                     <sc-if value="{{t.rec}}" hint-placeholder-val="{{ false }}"><span class="lj-pill" style="align-self: flex-start">Our pick for your job</span></sc-if>
                     <strong>{{t.label}}</strong><span style="color: #555555">{{t.price}}</span>
@@ -392,7 +394,7 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
               </div>
               <div><label class="lj-label" for="em">Email</label><input id="em" class="lj-input" placeholder="Email for your receipt" type="email" inputmode="email" autocomplete="email" value="{{email}}" onChange="{{setEmail}}"></div>
               <div style="display: flex; flex-direction: column; gap: 10px; background: #FAF8F5; border-radius: 12px; padding: 14px">
-                <div style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" id="c1" checked style="width: 22px; height: 22px; margin: 0"><label for="c1"><strong>Rental texts.</strong> Delivery windows, on-the-way and pickup reminders.</label></div>
+                <div style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" id="c1" checked="" style="width: 22px; height: 22px; margin: 0"><label for="c1"><strong>Rental texts.</strong> Delivery windows, on-the-way and pickup reminders.</label></div>
                 <div style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" id="c2" style="width: 22px; height: 22px; margin: 0"><label for="c2"><strong>Deals and news.</strong> Optional.</label></div>
                 <p style="margin: 0; font-size: 14px; color: #555555">Reply STOP to any text to opt out.</p>
               </div>
@@ -401,8 +403,8 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
             <section style="display: flex; flex-direction: column; gap: 12px">
               <h2 style="margin: 0; font-size: 22px">Pay</h2>
               <div class="lj-grid2" style="gap: 10px">
-                <button type="button" onClick="{{toDone}}" style="min-height: 52px; border-radius: 10px; border: 0; background: #000000; color: #ffffff; font: 700 17px system-ui, -apple-system, sans-serif; cursor: pointer">Pay with Apple Pay</button>
-                <button type="button" onClick="{{toDone}}" style="min-height: 52px; border-radius: 10px; border: 1px solid #cfc7bb; background: #ffffff; color: #1A1A1A; font: 700 17px system-ui, -apple-system, sans-serif; cursor: pointer">Pay with Google Pay</button>
+                <button type="button" onClick="{{payIfAgreed}}" disabled="{{notAgreed}}" style="opacity: {{walletOpacity}}; min-height: 52px; border-radius: 10px; border: 0; background: #000000; color: #ffffff; font: 700 17px system-ui, -apple-system, sans-serif; cursor: pointer">Pay with Apple Pay</button>
+                <button type="button" onClick="{{payIfAgreed}}" disabled="{{notAgreed}}" style="opacity: {{walletOpacity}}; min-height: 52px; border-radius: 10px; border: 1px solid #cfc7bb; background: #ffffff; color: #1A1A1A; font: 700 17px system-ui, -apple-system, sans-serif; cursor: pointer">Pay with Google Pay</button>
               </div>
               <div style="display: flex; align-items: center; gap: 12px; color: #555555; font-size: 14px"><span style="flex: 1; height: 1px; background: #E5E0D8"></span>or pay with a card<span style="flex: 1; height: 1px; background: #E5E0D8"></span></div>
               <div style="border: 2px dashed #b8b0a6; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #FAF8F5">
@@ -412,11 +414,38 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
               </div>
               <div style="background: #FAF8F5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
                 <div style="display: flex; justify-content: space-between; align-items: baseline"><strong>You pay today</strong><strong style="font-size: 24px">{{totalText}}</strong></div>
-                <p style="margin: 0; font-size: 15px; color: #555555">That's everything we know about. The only charges that can come later: $99 a ton if your load goes over {{coveredTons}}, or extra days if you keep it longer.</p>
+                <p style="margin: 0; font-size: 15px; color: #555555">That's everything we know about. The only charges that can come later: $49.50 for each half ton over {{coveredTons}}, or extra days if you keep it longer.</p>
               </div>
-              <button type="button" class="lj-btn" onClick="{{toDone}}" style="width: 100%; min-height: 56px; font-size: 18px">Pay {{totalText}}</button>
-              <p style="margin: 0; font-size: 14px; color: #555555; text-align: center">Need to change or cancel? Give us 24 hours before delivery.</p>
+              <div style="border: 1px solid #E5E0D8; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+                <h3 style="margin: 0; font-size: 17px">Know before you go</h3>
+                <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; color: #333333">
+                  <li>Cancel 24 hours or more before your delivery window and get a full refund. Inside 24 hours, you get 75% back.</li>
+                  <li>Weight over your allowance is billed in half tons after pickup.</li>
+                  <li>Our boards help protect your driveway, but they can't guarantee it.</li>
+                  <li>No dirt, concrete, paint cans or chemicals.</li>
+                </ul>
+                <button type="button" class="lj-link" onClick="{{openAgreement}}" style="align-self: flex-start">Read the full rental agreement</button>
+                <div style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" id="agree" onChange="{{toggleAgree}}" style="width: 22px; height: 22px; margin: 0"><label for="agree"><strong>I agree to the rental agreement.</strong></label></div>
+              </div>
+              <button type="button" class="lj-btn" onClick="{{payIfAgreed}}" disabled="{{notAgreed}}" style="{{payStyle}}">Pay {{totalText}}</button>
+              <sc-if value="{{notAgreed}}" hint-placeholder-val="{{ true }}">
+                <p style="margin: 0; font-size: 14px; color: #555555; text-align: center">Check the box above to pay.</p>
+              </sc-if>
             </section>
+            <sc-if value="{{agreementOpen}}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-modal="true" aria-labelledby="agr-h" style="position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60">
+                <div style="background: #ffffff; border-radius: 16px; max-width: 640px; width: 100%; max-height: 85vh; overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+                  <div style="display: flex; justify-content: space-between; align-items: center"><h2 id="agr-h" style="margin: 0; font-size: 20px">Rental agreement</h2><button type="button" class="lj-ghost" onClick="{{closeAgreement}}" aria-label="Close" style="width: 44px; justify-content: center">×</button></div>
+                  <p style="margin: 0; font-size: 13px; color: #555555">Preview placeholder. The live page shows the approved agreement version with your order details filled in. Draft text: docs/design/RENTAL-AGREEMENT-DRAFT-v1.3.md (not effective, counsel review).</p>
+                  <p style="margin: 0"><strong>1. Parties and rental order.</strong> Your order, its itemized price, address, dumpster, dates, included weight and the rates shown are part of this agreement.</p>
+                  <p style="margin: 0"><strong>3. Driveway and property.</strong> Trucks and dumpsters are heavy. Boards are free on request and help, but don't guarantee against damage.</p>
+                  <p style="margin: 0"><strong>5. Weight.</strong> Weight over your included and prepaid allowance is billed after pickup in half-ton steps, rounded up, at the rate in your order.</p>
+                  <p style="margin: 0"><strong>9. Cancellations.</strong> 24+ hours before the delivery window: full refund. Inside 24 hours: 75% refund.</p>
+                  <p style="margin: 0; color: #555555">Sections 2, 4, 6–8, 10 and 11 continue here in the live page.</p>
+                  <button type="button" class="lj-btn" onClick="{{closeAgreement}}">Done</button>
+                </div>
+              </div>
+            </sc-if>
           </div>
         </sc-if>
 
@@ -528,7 +557,7 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
           <p style="margin: 4px 0 0; color: #555555">{{addTonText}}</p>
         </div>
         <sc-if value="{{canAddTon}}" hint-placeholder-val="{{ true }}">
-          <button type="button" class="lj-btn" onClick="{{addTonAfter}}">Add 1 ton, $79</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="lj-ghost" onClick="{{addHalfAfter}}">Add ½ ton, $39.50</button><button type="button" class="lj-btn" onClick="{{addTonAfter}}">Add 1 ton, $79</button></div>
         </sc-if>
       </section>
       <div style="display: flex; gap: 12px; flex-wrap: wrap">
@@ -545,19 +574,19 @@ a{color:#a8406a}a:hover{color:#7d2c4d}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: 0, maxStep: 0, size: 16, project: "remodel", dateOff: -1, dateInput: "", dateNote: "", suggest: -1, calOpen: false, calMonth: 0, early: false, days: 3, daysInput: "3", tons: 0, mattress: 0, tire: 0, appliance: 0, roofNote: false, draft: false, closeReady: false, boards: true, type: "home", name: "", phone: "", email: "", street: "", spot: "", company: "", sheet: false, flash: "", leaving: false, reason: "", addedAfter: false, areaInput: "", areaKey: "ptc", zip: "30269", zipInput: "", areaNote: "" };
+    this.state = { step: 0, maxStep: 0, size: 16, project: "remodel", dateOff: -1, dateInput: "", dateNote: "", suggest: -1, calOpen: false, calMonth: 0, early: false, days: 3, daysInput: "3", tons: 0, mattress: 0, tire: 0, appliance: 0, roofNote: false, draft: false, closeReady: false, boards: true, type: "home", name: "", phone: "", email: "", street: "", spot: "", company: "", sheet: false, flash: "", leaving: false, reason: "", addedAfter: 0, agreed: false, agreementOpen: false, areaInput: "", areaKey: "ptc", zip: "30269", zipInput: "", areaNote: "" };
   }
   renderVals() {
     var s = this.state;
     var self = this;
     var set = function (patch) { return function () { self.setState(patch); }; };
-    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var money = function (n) { return "$" + n.toLocaleString("en-US", Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     var SIZES = {
       11: { name: "The Little Junker", photo: "/_blob/b4acf6c45710a3de45527f0a0338af38", alt: "11-yard Little Junkers dumpster in a short driveway", price: 325, tons: 1, loads: "4 to 5", fit: "Garage, one room, small remodel or a roof" },
       16: { name: "The Mighty Middler", photo: "/_blob/31c7071fba8a9febfbf1bdc37c268234", alt: "16-yard Little Junkers dumpster near a garage in Newnan", price: 375, tons: 1.5, loads: "6 to 7", fit: "Remodels, deck tear-outs, bigger cleanouts" },
       21: { name: "The Big Junker", photo: "/_blob/e2b483b650dd35090024acbb7999fc4d", alt: "21-yard Little Junkers dumpster in a Peachtree City driveway", price: 425, tons: 2, loads: "8 to 10", fit: "Whole-house and estate cleanouts" }
     };
-    var tonsText = function (t) { return t === 1 ? "1 ton" : t + " tons"; };
+    var tonsText = function (t) { return t === 0.5 ? "½ ton" : t === 1 ? "1 ton" : t + " tons"; };
     var PROJECTS = [
       { id: "garage", label: "Garage or one room", rec: 11, tip: "" },
       { id: "remodel", label: "Kitchen or bath remodel", rec: 16, tip: "" },
@@ -810,8 +839,8 @@ class Component extends DCLogic {
       }),
       hasRec: recTons > 0, recText: recText,
       weightBox: "border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;" + (recTons ? "border:2px solid #FFCEE4;background:#FFF5FB" : "border:1px solid #E5E0D8"),
-      tonOptions: [0, 1, 2].map(function (t) {
-        return { label: t === 0 ? "No thanks" : "+" + tonsText(t), price: t === 0 ? "$99 a ton if you go over" : money(79 * t), rec: recTons > 0 && t === recTons, pressed: s.tons === t ? "true" : "false", style: card(s.tons === t), pick: set({ tons: t, flash: t ? "Added " + tonsText(t) + " of weight +" + money(79 * t) : "" }) };
+      tonOptions: [0, 0.5, 1, 2].map(function (t) {
+        return { label: t === 0 ? "No thanks" : "+" + tonsText(t), price: t === 0 ? "$49.50 a half ton if you go over" : money(79 * t), rec: recTons > 0 && t === recTons, pressed: s.tons === t ? "true" : "false", style: card(s.tons === t), pick: set({ tons: t, flash: t ? "Added " + tonsText(t) + " of weight +" + money(79 * t) : "" }) };
       }),
       canSizeUp: up > 0,
       upYards: up, upPhoto: up ? SIZES[up].photo : "", upAlt: up ? SIZES[up].alt : "", upLoads: up ? SIZES[up].loads : "", upTons: up ? tonsText(SIZES[up].tons) : "",
@@ -828,8 +857,13 @@ class Component extends DCLogic {
       hasSpot: !!s.spot,
       coveredTons: tonsText(size.tons + s.tons),
       canAddTon: !s.addedAfter,
-      addTonText: s.addedAfter ? "Added. You're covered for " + tonsText(size.tons + s.tons + 1) + " now. We charged $79 to the card you just used." : "Your load is covered up to " + tonsText(size.tons + s.tons) + ". Add a ton now for $79 instead of $99 after pickup. One tap, same card.",
-      addTonAfter: set({ addedAfter: true }),
+      addTonText: s.addedAfter ? "Added. You're covered for " + tonsText(size.tons + s.tons + s.addedAfter) + " now. We charged " + money(79 * s.addedAfter) + " to the card you just used." : "Your load is covered up to " + tonsText(size.tons + s.tons) + ". Add a half ton now for $39.50 instead of $49.50 after pickup. One tap, same card.",
+      addTonAfter: set({ addedAfter: 1 }), addHalfAfter: set({ addedAfter: 0.5 }),
+      agreed: s.agreed, notAgreed: !s.agreed, toggleAgree: function () { self.setState({ agreed: !s.agreed }); },
+      openAgreement: set({ agreementOpen: true }), closeAgreement: set({ agreementOpen: false }), agreementOpen: s.agreementOpen,
+      payIfAgreed: function () { if (s.agreed) self.setState({ step: 5, maxStep: Math.max(s.maxStep, 5), sheet: false }); },
+      walletOpacity: s.agreed ? "1" : "0.45",
+      payStyle: "width:100%;min-height:56px;font-size:18px" + (s.agreed ? "" : ";opacity:0.45;cursor:not-allowed"),
       hasExtras: extras.length > 0,
       lines: lines,
       totalText: money(total),
