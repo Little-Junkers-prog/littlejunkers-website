@@ -35,6 +35,15 @@ Sprint 1 is complete. The following items are intentionally parked for future sp
 - **Interim:** blog posts follow `docs/BLOG-PUBLISHING.md`; Claude posts social captions through Upload-Post only after the owner's yes.
 - **Status:** parked for the admin-app build; not a website launch blocker.
 
+### [BRAND-ANIM-001] Residential 2D explainer animation system
+- **Origin:** Owner direction, December 23, 2026. Inspiration: [American AF Dumpster Rentals billing explainer](https://www.facebook.com/reel/1228001876452829).
+- **Status:** Parked; not a V2 website launch blocker. No sample creation or production authorized.
+- **Goal:** Develop original, approachable 2D animated explainers for Little Junkers residential customers, with a consistent visual identity across website and future social/educational versions.
+- **Approved creative direction:** Friendly 2D animation, rather than 3D miniature style. Use original Little Junkers artwork; reference the competitor's explanatory approach, not its artwork or billing model.
+- **Prerequisite deliverables:** Draft and obtain owner approval of an animation production specification and companion animation brand guide aligned with the approved Little Junkers Brand Guide. Define color, typography, illustration/line style, trucks and dumpster geometry, logo usage, characters/environments, motion and transitions, reusable assets, voice/copy/captions, timing, accessibility, aspect ratios and export standards.
+- **Content guardrail:** Confirm residential rental steps, Days Plus pricing and weight/disposal policies against approved canonical business data before scripting any pricing claims.
+- **Revisit gate:** Review during a future website media/content planning milestone; only after approval of the specification and brand guide may sample development begin. No website changes or media production in the current scope.
+
 ## Open Action Items — October 2026 Backend / Website Migration
 
 ### [BACKEND-001] Resolve rejected booking-hold event telemetry
